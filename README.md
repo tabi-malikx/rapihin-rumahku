@@ -16,6 +16,23 @@ A Bahasa Indonesia-first (English switch) web app for a building construction an
 ## Tech
 Static HTML/CSS/JS front end, Netlify Functions for image search (Serper Google Images) and the product database (Netlify Blobs).
 
+## Running locally
+Install dependencies, then run the site with the Netlify CLI so the functions in `netlify/functions/` work alongside the static front end:
+
+```bash
+npm install
+npx netlify dev
+```
+
+Opening `index.html` directly (or serving the folder with a plain static server) shows the interface, but image search and the online product database will not work, because both go through Netlify Functions.
+
+## Project structure
+- `index.html` — the whole front end (quotation/RAB builder and invoice section)
+- `netlify/functions/images.mjs` — product image suggestions
+- `netlify/functions/products.mjs` — online product database (Netlify Blobs)
+- `manifest.webmanifest` / `sw.js` — installable PWA setup
+- `netlify.toml` — publishes the repository root and registers the functions folder
+
 ## Configuration
 Set these environment variables on the host (see `.env.example`); never commit real values:
 - `SERPER_API_KEY` — Google Images search via Serper
