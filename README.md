@@ -32,6 +32,8 @@ Opening `index.html` directly (or serving the folder with a plain static server)
 - `netlify/functions/products.mjs` — online product database (Netlify Blobs)
 - `manifest.webmanifest` / `sw.js` — installable PWA setup
 - `netlify.toml` — publishes the repository root and registers the functions folder
+- `package.json` — the `@netlify/blobs` dependency used by the product database function
+- `ASSETS.md` — binary files (product photos, logo and PWA icons under `assets/`) that are not included in this snapshot, so a fresh clone will show missing images until they are supplied
 
 ## Configuration
 Set these environment variables on the host (see `.env.example`); never commit real values:
